@@ -67,7 +67,7 @@ def read_and_merge_data(enrollment_path, sis_path, swipes_path, swipe_agg_path, 
 
         print(f"Data after merging swipes detail has {merged.shape[0]} rows.")
 
-        # --- Swipes aggregated ---
+        # Swipes aggregated
         swipe_agg_df = pd.read_csv(swipe_agg_path)
         swipe_agg_df.dropna(how="all", inplace=True)
 
@@ -86,7 +86,7 @@ def read_and_merge_data(enrollment_path, sis_path, swipes_path, swipe_agg_path, 
         merged = merged.merge(swipe_agg_df, on='University ID', how='left')
         print(f"Data after merging aggregated swipes has {merged.shape[0]} rows.")
 
-        # --- Save ---
+        # Save
         os.makedirs(os.path.dirname(output_name), exist_ok=True)
         merged.to_csv(f'{output_name}.csv', index=False)
         print(f"✅ Data merged and saved to '{output_name}.csv'.")
